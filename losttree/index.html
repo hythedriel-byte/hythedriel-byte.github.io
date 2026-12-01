@@ -338,6 +338,8 @@ h4.sub{font-family:var(--display);font-weight:700;font-size:.78rem;letter-spacin
 @keyframes rise{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 @media (min-width:760px){.dlg{inset:6vh 0 auto 0;border-radius:18px;max-height:88vh}}
 .dlg[hidden],.scrim[hidden]{display:none}
+#tour{border:1px solid rgba(140,190,240,.55);box-shadow:0 0 0 1px rgba(140,190,240,.25),0 -4px 28px rgba(120,175,235,.55),0 0 80px rgba(120,175,235,.30)}
+body:has(#tour:not([hidden])) .scrim{background:rgba(3,8,16,.80);backdrop-filter:blur(2px)}
 .dlghead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
 .dlghead .k{font-family:var(--display);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
 .about{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin:6px 0 10px}
