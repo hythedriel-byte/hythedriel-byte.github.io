@@ -1,5 +1,6 @@
 <title>Sailfish Menu Trainer</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>/* Light / dark choice, set before anything paints. Auto (no choice saved) follows the phone; a saved choice wins over the phone and the viewer. */
 (function(){var t="auto";try{var v=localStorage.getItem("sfTheme");if(v==="light"||v==="dark")t=v}catch(e){}document.documentElement.setAttribute("data-sf-theme",t)})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -426,8 +427,31 @@ html.sflock{overflow:hidden}
 .dracts{display:flex;flex-wrap:wrap;gap:8px}
 .dracts .btn{min-height:44px}
 .pdrill,.pdrill *,.qxo,.qxo *,.dracts,.dracts *{transition:none!important;animation:none!important}
+/* v4.3: "Menu changed?" at the top of Study. A closed fold: one line with the menu's date and a "Menu changed?" button; the text, the mail button and the fallback link are inside. Tokens only, so both themes. Nothing here moves: no animation, no transition. */
+.mcc{margin:10px 0 4px;padding:0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brass);border-radius:12px;max-width:62ch}
+.mcc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:4px 8px 4px 10px;border-radius:12px}
+.mcc>summary::-webkit-details-marker{display:none}
+.mcc>summary:focus{outline:none}
+.mcc>summary:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.mcc .mc1{min-width:0;font-size:.74rem;line-height:1.25;color:var(--muted)}
+.mcc .mcq{flex:none;font-weight:700;font-size:.76rem;line-height:1.2;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.mcc[open] .mcq{background:var(--green);border-color:var(--green);color:var(--paper)}
+.mcc .mcin{padding:2px 14px 10px}
+.mcc h3{display:block;margin:0;font-size:1.1rem;line-height:1.25}
+.mcc .mcl{margin:4px 0 0;font-weight:600;font-size:.92rem;line-height:1.35;color:var(--ink)}
+.mcc .mct{margin:6px 0 0;font-size:.88rem;line-height:1.4;color:var(--muted)}
+.mcc .mcb{display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:100%;margin-top:10px;text-decoration:none;text-align:left;line-height:1.25}
+.mcc .mcb svg{flex:none}
+.mcc .mcb:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.mcc .mcb:active{filter:brightness(1.12)}
+.mcc .mcn{margin:6px 0 0;font-size:.8rem;line-height:1.35;color:var(--muted)}
+.mcc .mcf a{display:inline-block;padding:14px 0;margin:-14px 0;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-skip-ink:auto}
+.mcc .mcf a:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:4px}
+.mcc,.mcc *{transition:none!important;animation:none!important}
+/* v4.3: a wine name that opens its card has no underline at rest (the glass and the chevron mark it); hover or press adds a thin one below the descenders. */
+.wpk:hover,.wpk:active{text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-skip-ink:auto;text-decoration-color:var(--brass)}
 /* The wine sheet: a dish's Pair it line is a button that opens its wine's card from below. */
-.wpk{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:3px}
+.wpk{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer;color:var(--ink);text-decoration:none}
 .wpk svg{flex:none;color:var(--brass)}
 .wpk:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:4px}
 /* v3.5 desserts: a pour's "Full card on Drinks" buttons (Graham's 10, 20, 30, 40 Year) sit in one wrapping row. */
@@ -682,6 +706,7 @@ html.bkon main.wrap{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))
 <section class="view" id="v-study" hidden>
   <h2 id="stitle" class="vh"></h2>
   <p class="lede" id="slede"></p>
+  <details class="mcc" id="mcc"><summary id="mcs"><span class="mc1" id="mc1"></span><span class="mcq" id="mcq">Menu changed?</span></summary><div class="mcin"><h3 id="mch">Did the menu change?</h3><p class="mcl" id="mcl"></p><p class="mct" id="mct"></p><a class="btn mcb" id="mcb" href="mailto:hythedriel+menus@gmail.com" aria-describedby="mcn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Send a photo of the new menu</span></a><p class="mcn" id="mcn">Opens your email with everything filled in. Just add the photo.</p><p class="mcn mcf" id="mcf">No mail app? Use <a id="mcr" href="#" target="_blank" rel="noopener">Report a mistake</a> and say the menu changed.</p></div></details>
   <p class="trust" id="trust">Study aid built by staff from the club's printed menus. The kitchen has the final word on every allergy.</p>
   <div class="srow" id="srow"><button type="button" class="btn ghost sc svc" id="gobefore">Before service</button><button type="button" class="btn ghost sc" id="goguides">Guides</button><button type="button" class="btn ghost sc" id="tagkey" aria-expanded="false" aria-controls="legend">Tag key<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></div>
   <div class="legend" id="legend" hidden></div>
@@ -689,7 +714,7 @@ html.bkon main.wrap{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))
   <input type="search" id="find" hidden tabindex="-1" aria-hidden="true">
   <div id="list"></div>
   <div id="panels"></div>
-  <div class="foot"><p><b>Sailfish menu trainer, version 4.2</b></p>
+  <div class="foot"><p><b>Sailfish menu trainer, version 4.3</b></p>
   <p class="signoff" id="signoff">Menus as printed, Oct-Nov 2026.</p>
   <p><b>Sell it</b>, <b>Upsell</b> and pairing lines are suggestions. The Pork, Shellfish, Nuts and Raw tags come from the printed menu wording, and the Allergies tab from that wording plus the notes in this guide, so neither is a full allergen list: confirm allergens with the kitchen. <b>GF</b>, <b>Veg</b> and <b>Vegan</b> tags are the menu's own marks, so for a celiac, vegetarian or vegan guest, check with the kitchen too.</p>
   <p class="rep reps"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe1fqsH_-6KNDL8ttlgDIVf3EX0ugiykti9Qc0bIPUFU30Bsg/viewform?usp=pp_url&amp;entry.1071118255=Not%20sure%20%2F%20the%20whole%20trainer" target="_blank" rel="noopener">Report a mistake</a></p></div>
@@ -2035,12 +2060,38 @@ function tabShow(){const r=$("#tabs"),a=r.querySelector('a[aria-current="page"]'
 function tabFade(){const r=$("#tabs");r.classList.toggle("more",r.scrollLeft+r.clientWidth<r.scrollWidth-2);r.classList.toggle("lmore",r.scrollLeft>2)}
 $("#tabs").addEventListener("scroll",tabFade,{passive:true});window.addEventListener("resize",tabFade);try{document.fonts.ready.then(tabShow)}catch(e){}
 window.addEventListener("hashchange",route);
+/* ---------- v4.3: "Menu changed?" at the top of Study ----------
+   - A closed fold. Its one line leads with the revision date PRINTED on the menu when the saved menu photo shows one; that is the date a server can
+     compare with the menu in their hand. MLU holds, per menu, as fixed text: p = the printed revision line ("" = none), f = 1 when a photo of the
+     printed menu is on file and was read, how/d/s = what the trainer's own date means and the date, long and short. null = no date recorded.
+     With a photo on file and no printed date it says "No revision date printed"; with no photo on file it says the printed date is not on
+     file, never that none is printed. The fold's one line is the short form of the same thing, so it fits one line on a phone; the full
+     sentence is inside the fold. Nothing is worked out from the phone's clock.
+   - The button is a plain mailto: link. It opens the phone's own email app with the subject, the menu, what the trainer has and a short form
+     already filled in; the server adds the photo and sends it. Nothing is sent by the page and nothing is stored.
+   - With no mail app, the line under it opens the Report a mistake form with the menu, "The menu changed" and one sentence filled in. */
+const MLU={"1338":{p:"",f:0,how:"confirmed current",d:"Wed, Nov 25, 2026",s:"Nov 25"},"lunch":{p:"",f:0,how:"confirmed current",d:"Wed, Nov 25, 2026",s:"Nov 25"},"dinner":{p:"",f:0,how:"confirmed current",d:"Wed, Nov 25, 2026",s:"Nov 25"},"pasta":{p:"",f:0,how:"confirmed current",d:"Wed, Nov 25, 2026",s:"Nov 25"},"drinks":null,"bites":{p:"",f:1,how:"added to the trainer",d:"Wed, Nov 11, 2026",s:"Nov 11"},"desserts":{p:"",f:1,how:"added to the trainer",d:"Fri, Nov 20, 2026",s:"Nov 20"}};
+const MCTO="hythedriel+menus@gmail.com",MCV="4.3";
+const mcE=id=>Object.prototype.hasOwnProperty.call(MLU,id)&&MLU[id]&&typeof MLU[id].d==="string"?MLU[id]:null;
+const mcCap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const mcPrinted=e=>e.p?e.p:e.f?"no revision date printed":"printed revision date not on file";
+const mcShort=e=>!e?"Date not recorded":(e.p?e.p:e.f?"No date printed":"No printed date on file")+" · "+e.how.split(" ")[0]+" "+e.s;
+const mcLong=e=>!e?"Date not recorded.":(e.p?"Printed on it: "+e.p:mcCap(mcPrinted(e)))+". "+mcCap(e.how)+" "+e.d+".";
+const mcHas=e=>!e?"date not recorded":mcPrinted(e)+", "+e.how+" "+e.d;
+const mcAsk=e=>(e&&e.p?"Does your printed menu show a later date, or look different?":"Does your printed menu look different?")+" Snap a photo and send it. We'll update the trainer for everyone.";
+function mcMail(m){const body=["Hi! This menu has changed: "+m.name+".","","Trainer has: "+mcHas(mcE(m.id)),"Trainer v"+MCV,"Date I saw it: ","Anything I noticed (optional): ","","(Sent from the Sailfish menu trainer)"].join("\r\n");
+ return "mailto:"+MCTO+"?subject="+encodeURIComponent("Sailfish menu update: "+m.name)+"&body="+encodeURIComponent(body)}
+const mcRep=m=>repURL(m.id,"The menu changed")+"&entry.1439651257="+encodeURIComponent("The printed menu has changed.");
+let MCM="";
+function renderMcc(){const c=$("#mcc"),s=$("#mc1"),l=$("#mcl"),t=$("#mct"),b=$("#mcb"),r=$("#mcr");if(!c||!s||!l||!t||!b||!r)return;const m=MENU(),e=mcE(m.id);
+ if(MCM!==m.id){c.open=false;MCM=m.id}
+ s.textContent=mcShort(e);l.textContent=m.name+" menu. "+mcLong(e);t.textContent=mcAsk(e);b.href=mcMail(m);r.href=mcRep(m)}
 function renderAll(){const m=MENU();filt="all";q="";qsec="mix";qtype="all";$("#find").value="";
  $("#stitle").textContent="Know the "+m.name+(isDrinks()?"":" menu");
  $("#slede").textContent=m.sub+"."+(m.about?" "+m.about:"");
  $("#find").placeholder=isDrinks()?"Search a wine, grape, place or spirit":"Search a dish or ingredient";
  $("#legend").innerHTML=legendHTML();
- renderMenus();renderFilters();renderList();renderPanels();qmodes();newQuiz();mmodes();newBoard();newGuests();renderSay();renderAllergy();renderDrill()}
+ renderMenus();renderFilters();renderList();renderPanels();qmodes();newQuiz();mmodes();newBoard();newGuests();renderSay();renderAllergy();renderDrill();renderMcc()}
 /* ---------- Light / dark ---------- */
 let TH=(()=>{const v=document.documentElement.getAttribute("data-sf-theme");return v==="light"||v==="dark"?v:"auto"})();
 function themeShow(){document.documentElement.setAttribute("data-sf-theme",TH);document.querySelectorAll("#theme button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.th===TH)))}
