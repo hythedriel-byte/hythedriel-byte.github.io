@@ -197,7 +197,9 @@ input[type=search]{width:100%;font:inherit;padding:10px 12px;border:1px solid va
 .gwdym{margin:12px 0 0}.gwdy{font:inherit;font-weight:700;color:var(--green);background:none;border:0;padding:10px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .gwno a{color:var(--green);font-weight:700}
 .gwmore{display:block;width:100%;min-height:44px;font:inherit;font-weight:600;color:var(--green);background:none;border:0;border-top:1px solid var(--line);padding:10px 0;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
-.gwmore[hidden],.gwrest[hidden]{display:none}.gwmore:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:4px}
+.gwmore[hidden],.gwrest[hidden]{display:none}
+/* v4.5.1: the card a "Menu also prints" link jumped to, outlined for 1.6 s (no motion) */
+article.dish.gwhit{outline:3px solid var(--brass);outline-offset:2px}.gwmore:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:4px}
 </style>
 <style>
 .bms.b5{grid-template-columns:repeat(5,1fr)}
@@ -767,7 +769,7 @@ html.bkon main.wrap{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))
   <input type="search" id="find" hidden tabindex="-1" aria-hidden="true">
   <div id="list"></div>
   <div id="panels"></div>
-  <div class="foot"><p><b>Sailfish menu trainer, version 4.5</b></p>
+  <div class="foot"><p><b>Sailfish menu trainer, version 4.5.1</b></p>
   <p class="signoff" id="signoff">Menus as printed, Oct-Nov 2026.</p>
   <p><b>Sell it</b>, <b>Upsell</b> and pairing lines are suggestions. The Pork, Shellfish, Nuts and Raw tags come from the printed menu wording, and the Allergies tab from that wording plus the notes in this guide, so neither is a full allergen list: confirm allergens with the kitchen. <b>GF</b>, <b>Veg</b> and <b>Vegan</b> tags are the menu's own marks, so for a celiac, vegetarian or vegan guest, check with the kitchen too.</p>
   <p class="rep reps"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe1fqsH_-6KNDL8ttlgDIVf3EX0ugiykti9Qc0bIPUFU30Bsg/viewform?usp=pp_url&amp;entry.1071118255=Not%20sure%20%2F%20the%20whole%20trainer" target="_blank" rel="noopener">Report a mistake</a></p></div>
@@ -2127,7 +2129,7 @@ window.addEventListener("hashchange",route);
      already filled in; the server adds the photo and sends it. Nothing is sent by the page and nothing is stored.
    - With no mail app, the line under it opens the Report a mistake form with the menu, "The menu changed" and one sentence filled in. */
 const MLU={"1338":{p:"",f:0,how:"confirmed current",d:"Wed, Nov 25, 2026",s:"Nov 25"},"lunch":{p:"",f:0,how:"confirmed current",d:"Wed, Nov 25, 2026",s:"Nov 25"},"dinner":{p:"",f:0,how:"confirmed current",d:"Wed, Nov 25, 2026",s:"Nov 25"},"pasta":{p:"",f:0,how:"confirmed current",d:"Wed, Nov 25, 2026",s:"Nov 25"},"drinks":null,"bites":{p:"",f:1,how:"added to the trainer",d:"Wed, Nov 11, 2026",s:"Nov 11"},"desserts":{p:"",f:1,how:"added to the trainer",d:"Fri, Nov 20, 2026",s:"Nov 20"}};
-const MCTO="hythedriel+menus@gmail.com",MCV="4.5";
+const MCTO="hythedriel+menus@gmail.com",MCV="4.5.1";
 const mcE=id=>Object.prototype.hasOwnProperty.call(MLU,id)&&MLU[id]&&typeof MLU[id].d==="string"?MLU[id]:null;
 const mcCap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const mcPrinted=e=>e.p?e.p:e.f?"no revision date printed":"printed revision date not on file";
@@ -2176,21 +2178,34 @@ function gsBehind(on){if(on===true){const L=[];for(const el of document.body.chi
  for(const el of on){el.removeAttribute("inert");el.removeAttribute("aria-hidden")}}
 function gsOpen(k,opener,printed,sp,dish){if(GS||!GE.has(k))return;const s=gsEl(),c=gscEl();s.innerHTML=gsHTML(k,printed,sp,dish);
  GS={k,opener,inerted:gsBehind(true),dish,pushed:false,after:null,at:performance.now()};c.hidden=false;s.hidden=false;
- try{history.pushState({sfGloss:1},"");GS.pushed=true}catch(e){}
+ try{GS.sr=history.scrollRestoration;history.scrollRestoration="manual"}catch(e){}try{history.pushState({sfGloss:1},"");GS.pushed=true}catch(e){}
  try{document.getElementById("gsht").focus({preventScroll:true})}catch(e){}}
-function gsClose(){const g=GS;if(!g)return;GS=null;gsEl().hidden=true;gscEl().hidden=true;gsEl().innerHTML="";gsBehind(g.inerted);
+function gsClose(){const g=GS;if(!g)return;GS=null;gsAuto();gsEl().hidden=true;gscEl().hidden=true;gsEl().innerHTML="";gsBehind(g.inerted);
  if(g.after)g.after();else if(g.opener&&g.opener.isConnected)try{g.opener.focus({preventScroll:true})}catch(e){}}
 /* Close the way Back does: take our history step off, then close on its popstate (or after 600 ms if none comes). */
 /* Round 3 (review 2 finding R2-6): idempotent. A second close in the same instant (before the Back event arrives) does not step Back again. */
 function gsShut(after){const g=GS;if(!g)return;if(after)g.after=after;if(g.closing)return;g.closing=true;let st=null;try{st=history.state}catch(e){}
  if(g.pushed&&st&&st.sfGloss){try{history.back()}catch(e){gsClose();return}setTimeout(()=>{if(GS===g)gsClose()},600)}else gsClose()}
-window.addEventListener("popstate",e=>{if(!GS)return;gsClose();e.stopImmediatePropagation()});
+/* v4.5.1: the sheet's Back step alone uses scrollRestoration "manual"; at every other moment it is "auto" */
+function gsAuto(){setTimeout(()=>{try{if(!GS&&history.scrollRestoration!=="auto")history.scrollRestoration="auto"}catch(e){}},0)}
+window.addEventListener("popstate",e=>{if(!GS){gsAuto();return}gsClose();e.stopImmediatePropagation()});
+window.addEventListener("pageshow",gsAuto);window.addEventListener("load",gsAuto);gsAuto();
 document.addEventListener("keydown",e=>{if(!GS)return;
  if(e.key==="Escape"||e.key==="Esc"){e.preventDefault();e.stopImmediatePropagation();gsShut();return}
  if(e.key!=="Tab")return;e.stopImmediatePropagation();const s=gsEl(),f=[...s.querySelectorAll('a[href],button:not([disabled])')].filter(x=>x.getClientRects().length&&!x.closest("[hidden]"));if(!f.length)return;
  const a=f[0],z=f[f.length-1],ae=document.activeElement,top=!!ae&&ae.id==="gsht";if(e.shiftKey?(ae===a||top||!s.contains(ae)):(ae===z||!s.contains(ae))){e.preventDefault();(e.shiftKey?z:a).focus()}});
 /* Going somewhere from the sheet: a card, or the Allergies tab. Over the search panel this reuses the panel's own row and link handlers. */
-function gsGo(m,i,toAllergy){gsShut(()=>{const sp=document.getElementById("sp"),res=document.getElementById("allres");
+/* v4.5.1 (owner 2026-12-05: "When I click on bone in ribeye it doesn't do anything"): after a "Menu also prints" jump the card is open, its name is on
+   screen just under whatever bars are pinned at the top (the header, the chip row), and it is outlined for 1.6 s so the eye finds it (no motion). */
+function gsPinned(){const xs=[innerWidth/2,24,innerWidth-24];let y=0;
+ for(;y<innerHeight*0.6;y+=2){let pin=false;for(const x of xs){let p=document.elementFromPoint(x,y);while(p&&p!==document.body&&p!==document.documentElement){const ps=getComputedStyle(p).position;if(ps==="sticky"||ps==="fixed"){pin=true;break}p=p.parentElement}if(pin)break}if(!pin)break}
+ return y}
+function gsLand(i){requestAnimationFrame(()=>{const a=document.getElementById("d-"+i);if(!a)return;const bd=a.querySelector(".body"),btn=a.firstElementChild,nm=a.querySelector(".nm")||btn;
+ if(bd&&bd.hidden){bd.hidden=false;a.classList.add("open");btn.setAttribute("aria-expanded","true")}
+ const place=()=>{const h=gsPinned(),t=btn.getBoundingClientRect(),n=nm.getBoundingClientRect();if(n.top<h+2||n.bottom>innerHeight-8)window.scrollTo(0,Math.max(0,t.top+window.scrollY-h-8))};
+ place();requestAnimationFrame(()=>requestAnimationFrame(place));/* again once the bars have settled after the move */
+ a.classList.add("gwhit");clearTimeout(a.__gwhit);a.__gwhit=setTimeout(()=>a.classList.remove("gwhit"),1600)})}
+function gsGo(m,i,toAllergy){gsShut(()=>{if(!toAllergy)setTimeout(()=>gsLand(i),0);const sp=document.getElementById("sp"),res=document.getElementById("allres");
  if(sp&&!sp.hidden&&res){const t=document.createElement(toAllergy?"a":"button");if(toAllergy){t.href="#allergy";t.dataset.a=""}else{t.className="arow";t.type="button";t.dataset.m=m;t.dataset.id=i}t.hidden=true;res.appendChild(t);t.click();t.remove();return}
  if(toAllergy){location.hash="#allergy";return}
  if((location.hash||"#study")!=="#study")location.hash="#study";openDish(m,i)})}
