@@ -10,9 +10,10 @@
 <style>
 /* Layout: a server's pocket book. Sticky score bar + tab rail on top, one column of tickets below, max ~720px. */
 :root{
-  --paper:#F1F3EE; --card:#FFFFFF; --ink:#16231E; --muted:#5B6A63; --line:#D6DDD6;
-  --green:#163A2E; --claret:#8A2333; --brass:#80601C; --mark:#F5E46A; --markink:#16231E;
-  --good:#1A7040; --bad:#B0303F; --chip:#E7ECE6; --pasta:#F2D58A; --pastaline:#A9802A; --onbtn:#FFFFFF;
+  --paper:#F3F5FA; --card:#FFFFFF; --ink:#151B36; --muted:#525C76; --line:#D3D9E6;
+  --green:#1F2A6B; --claret:#2D3A96; --brass:#80601C; --mark:#F5E46A; --markink:#151B36;
+  --good:#1A7040; --bad:#B0303F; --chip:#E5E9F2; --pasta:#F2D58A; --pastaline:#A9802A; --onbtn:#FFFFFF;
+  --sig:#EC2139; --rawtag:#8A2333;
   --display:"Bodoni Moda", "Didot", Georgia, serif;
   --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
@@ -745,20 +746,16 @@ html.bkon main.wrap{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))
 @keyframes mo-tkin{from{transform:translateY(.5em);opacity:0}}@keyframes mo-tkout{to{transform:translateY(-.5em);opacity:0}}
 </style>
 <style>
-/* v4.6 look: colour depth (Japanese gradients set I: seiji / celadon for the greens, benibana / safflower for the claret), one elevation scale,
-   one radius scale, 3:1 edges on everything tappable, a softer dark mode, fish pictures on their own plate.
-   Allergy reds (--bad, --badbg) are unchanged in both modes. Every text pair is 4.5:1 or better (tools/contrast.js). Nothing here moves.
-   Round F: the film grain (an SVG noise filter) is gone everywhere: it could not be seen and it slowed first paint. */
 :root{
-  --edge:#7D8984;
+  --edge:#77819A;
   --r-s:8px;--r-m:12px;--r-l:16px;
-  --el-1:0 1px 2px rgba(16,32,26,.07),0 1px 1px rgba(16,32,26,.04);
-  --el-2:0 2px 6px rgba(16,32,26,.08),0 10px 22px -10px rgba(16,32,26,.22);
-  --el-3:0 14px 36px -10px rgba(10,20,16,.34),0 4px 12px rgba(10,20,16,.10);
-  --g-hdr:linear-gradient(180deg,#E3EDE7 0%,#EAF0EA 55%,var(--paper) 100%);
-  --g-btn:linear-gradient(180deg,#24574B 0%,#1B4538 55%,#163A2E 100%);
-  --g-claret:linear-gradient(180deg,#9C2C3E 0%,#8A2333 100%);
-  --g-tab:linear-gradient(90deg,#8A2333 0%,#BE4155 100%)}
+  --el-1:0 1px 2px rgba(16,22,48,.07),0 1px 1px rgba(16,22,48,.04);
+  --el-2:0 2px 6px rgba(16,22,48,.08),0 10px 22px -10px rgba(16,22,48,.22);
+  --el-3:0 14px 36px -10px rgba(12,16,40,.34),0 4px 12px rgba(12,16,40,.10);
+  --g-hdr:linear-gradient(180deg,#E1E7F3 0%,#EAEEF7 55%,var(--paper) 100%);
+  --g-btn:linear-gradient(180deg,#3A4AA8 0%,#2A3889 55%,#1F2A6B 100%);
+  --g-claret:linear-gradient(180deg,#3646A6 0%,#2D3A96 100%);
+  --g-tab:linear-gradient(90deg,#2D3A96 0%,#4F60C4 100%)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-sf-theme="light"]){
   --paper:#101A17;--card:#172420;--ink:#DCE4DF;--muted:#97A69F;--line:#2C3C36;--chip:#1F2F2A;--onbtn:#101A17;--edge:#62766D;
   --el-1:0 1px 2px rgba(0,0,0,.30);--el-2:0 2px 6px rgba(0,0,0,.30),0 10px 22px -10px rgba(0,0,0,.55);--el-3:0 14px 36px -10px rgba(0,0,0,.65),0 4px 12px rgba(0,0,0,.35);
@@ -769,16 +766,11 @@ html.bkon main.wrap{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))
   --el-1:0 1px 2px rgba(0,0,0,.30);--el-2:0 2px 6px rgba(0,0,0,.30),0 10px 22px -10px rgba(0,0,0,.55);--el-3:0 14px 36px -10px rgba(0,0,0,.65),0 4px 12px rgba(0,0,0,.35);
   --g-hdr:linear-gradient(180deg,#132520 0%,#111E1A 55%,var(--paper) 100%);--g-btn:linear-gradient(180deg,#BFD8CC 0%,#B4D1C2 55%,#A9CAB8 100%);
   --g-claret:linear-gradient(180deg,#EE929D 0%,#E7838F 100%);--g-tab:linear-gradient(90deg,#E7838F 0%,#EE8577 100%)}
-/* Colour depth: the masthead washes from celadon into the paper (round F: painted by v46-f.css, edge to edge). */
 header.top>.topin{position:relative}
-/* Primary buttons carry the celadon depth (chosen chips and tiles stay solid green: a gradient there cost about 100 ms of first paint, results/fpexp);
-   the chosen menu pill the safflower claret; the tab bar runs claret into safflower. In dark mode the button starts at the old flat fill and only
-   darkens downward (round F, review SC-6: less glare). */
 .btn:not(.ghost):not(.good):not(.bad){background:var(--g-btn) var(--green)}
 .btn{border-radius:var(--r-m)}
 .menus button[aria-pressed="true"]:not(.today){background:var(--g-claret) var(--claret)}
 .tabs .tbi{background:var(--g-tab) var(--claret)}
-/* Surfaces: one elevation scale, one radius scale, 3:1 edges on everything tappable. */
 .dish{border-color:var(--edge);border-radius:var(--r-m);box-shadow:var(--el-1)}
 .dish.open{box-shadow:var(--el-2)}
 .panel,.mfcard{border-radius:var(--r-m);box-shadow:var(--el-1)}
@@ -792,19 +784,11 @@ header.top>.topin{position:relative}
 .gsh,.ws{box-shadow:var(--el-3)}
 .ws.fd{box-shadow:var(--el-3)}
 .toast{box-shadow:var(--el-2)}
-/* Round J (P-2): the pinned search note paints paper over the gutters, so the result panels' shadow never shows beside it. */
 #allres>.akc{box-shadow:-10px 0 0 var(--paper),10px 0 0 var(--paper)}
-/* The welcome card opens on a faint celadon wash. Round J (P-1): a centred card with a pinned title row (the Quick tour) stays flat and the title
-   row itself carries the wash, edge to edge, ending in the card colour, so title and card are one surface, also when the steps scroll under it.
-   Without :has() the card is flat everywhere. */
 .ws.fd:not(:has(.wst)){background-image:linear-gradient(180deg,color-mix(in srgb,var(--green) 7%,var(--card)) 0%,var(--card) 42%)}
 .ws.fd .wst{margin:-18px -18px 0;padding:18px 18px 6px;background:linear-gradient(180deg,color-mix(in srgb,var(--green) 7%,var(--card)),var(--card))}
-/* Card rhythm: the same 12 px between rows, 16 px inside the edge. */
 .body{gap:12px;padding-bottom:16px}
 .dish>button{padding:14px 14px 14px 16px}
-/* Fish pictures: round F puts the picture on a plate in the painting's own cream (v46-f.css), so its ragged paper edge disappears. */
-/* Practice feedback: still marks. A wrong pick gets a red X badge and a doubled red edge (an inset line, so no text moves); a missed Match pair
-   gets a red edge on both tiles and the words "Not a pair. Try again." under the board. Nothing here animates. */
 .opt.wrong{box-shadow:inset 0 0 0 1px var(--bad)}
 .opt.right{box-shadow:inset 0 0 0 1px var(--good)}
 .mo-x{position:absolute;top:-7px;right:-7px;z-index:1;width:20px;height:20px;border-radius:50%;background:var(--bad);color:var(--onbtn);pointer-events:none}
@@ -814,15 +798,12 @@ header.top>.topin{position:relative}
 .mmsg.ok{color:var(--good)}
 .mmsg:empty{visibility:hidden}
 
-/* The right answer's ring: opens out from the tick and fades; it is an icon-sized layer with no words (motion() gates it). */
 .mo-ring{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 2px var(--good);opacity:0;pointer-events:none;z-index:0}
 .mo-ring.go{animation:mo-ring var(--d-l) var(--e-enter)}
-/* Round J (R-1): it ends at 1.15, an outer radius of 13.8 px, short of the option's text box (its nearest corner is 14.9 px from the ring's centre). */
 @keyframes mo-ring{from{opacity:.9;transform:scale(.8)}to{opacity:0;transform:scale(1.15)}}
-/* v4.6 water light (optional, OFF by default): two soft celadon lights on the masthead title row cross-fade slowly (opacity only). Only with
-   html.amb (the reader's switch, the page on screen) and html.mo-on (the phone allows motion). The title row holds no allergy text. */
-.gamb{margin-left:0}
-.gamb .theme button,.chipbtn{min-width:44px}
+/* v4.6.1 water light (always on, no switch): two soft celadon lights on the masthead title row cross-fade slowly (opacity only). Only with
+   html.amb (the page on screen) and html.mo-on (the phone allows motion). The title row holds no allergy text. */
+.chipbtn{min-width:44px}
 html.amb.mo-on .brand{position:relative;isolation:isolate}
 html.amb.mo-on .brand::before,html.amb.mo-on .brand::after{content:"";position:absolute;inset:-4px 0;z-index:-1;pointer-events:none;border-radius:var(--r-m,12px);opacity:0;
   animation:amb-a 9s ease-in-out infinite alternate}
@@ -833,9 +814,9 @@ html.amb.mo-on .brand::after{background:radial-gradient(34% 90% at 55% 60%,rgba(
 :root[data-sf-theme="dark"].amb .brand::before,:root[data-sf-theme="dark"].amb .brand::after{mix-blend-mode:screen;filter:brightness(.45)}
 /* */
 :root{--e-spring:cubic-bezier(.34,1.56,.64,1);
-  --el-1:0 0 0 1px rgba(16,32,26,.02),0 1px 2px rgba(16,32,26,.06),0 3px 8px -2px rgba(16,32,26,.06);
-  --el-2:0 1px 2px rgba(16,32,26,.06),0 4px 10px -2px rgba(16,32,26,.08),0 14px 28px -12px rgba(16,32,26,.20);
-  --el-3:0 2px 4px rgba(10,20,16,.08),0 10px 24px -6px rgba(10,20,16,.16),0 28px 56px -16px rgba(10,20,16,.34);
+  --el-1:0 0 0 1px rgba(16,22,48,.02),0 1px 2px rgba(16,22,48,.06),0 3px 8px -2px rgba(16,22,48,.06);
+  --el-2:0 1px 2px rgba(16,22,48,.06),0 4px 10px -2px rgba(16,22,48,.08),0 14px 28px -12px rgba(16,22,48,.20);
+  --el-3:0 2px 4px rgba(12,16,40,.08),0 10px 24px -6px rgba(12,16,40,.16),0 28px 56px -16px rgba(12,16,40,.34);
   --g-border:linear-gradient(135deg,var(--edge) 0%,var(--green) 55%,var(--edge) 100%)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-sf-theme="light"]){
   --el-1:0 0 0 1px rgba(0,0,0,.10),0 1px 2px rgba(0,0,0,.30),0 3px 8px -2px rgba(0,0,0,.25);
@@ -860,10 +841,10 @@ header.top{border-bottom:1px solid transparent;background:linear-gradient(var(--
    Only transform and opacity animate. Every transition hangs off html.mo-on (set by motion() only while the phone allows motion).
    Never on allergy text: no rule here reaches the Allergies tab, search results, the kitchen pointer, safety lines, card bodies or prices. */
 :root{--d-press:90ms;--d-s:160ms;--d-m:220ms;--d-l:320ms;--e-enter:cubic-bezier(.2,.7,.2,1);--e-exit:cubic-bezier(.3,0,.8,.15);--e-move:cubic-bezier(.2,0,0,1);
-  --mo-out:var(--e-enter);--press:rgba(22,35,30,.10)}
+  --mo-out:var(--e-enter);--press:rgba(21,27,54,.10)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-sf-theme="light"]){--press:rgba(230,236,231,.12)}}
 :root[data-theme="dark"]:not([data-sf-theme="light"]),:root[data-sf-theme="dark"]{--press:rgba(230,236,231,.12)}
-:root[data-sf-theme="light"]{--press:rgba(22,35,30,.10)}
+:root[data-sf-theme="light"]{--press:rgba(21,27,54,.10)}
 /* Press feedback: a tint that answers the finger, never a size change on anything with words (quiz options, dish rows and match tiles get none). */
 :is(.btn,.chipbtn,.menus button,.theme button,.mcells a,.tabs a,.sbtn,.hq,.lgo,.gsx,.bkp,.qtfold>summary,.myp>summary,.gabout,.fdq,.mfsel):active{box-shadow:inset 0 0 0 999px var(--press)}
 .menus button[aria-pressed="true"]:active,.btn:not(.ghost):active{box-shadow:inset 0 0 0 999px rgba(0,0,0,.14)}
@@ -890,47 +871,31 @@ html.mo-on .toast.show:not(.mo-still){transition:opacity var(--d-m) var(--e-ente
 html.mo-on .meter.mo div{transition:transform var(--d-l) var(--e-move)}
 /* Pictures fade in (the picture only; the card's words are there at once). */
 .mfpic img.mo-in{animation:mo-fadein var(--d-m) var(--e-enter)}
-/* */
-:root{--hdr-a:#E3EDE7;--hdr-b:#EAF0EA;--plate:#FCF8EE}
+:root{--hdr-a:#E1E7F3;--hdr-b:#EAEEF7;--plate:#FCF8EE}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-sf-theme="light"]){--hdr-a:#15302A;--hdr-b:#12201C}}
 :root[data-theme="dark"]:not([data-sf-theme="light"]),:root[data-sf-theme="dark"]{--hdr-a:#15302A;--hdr-b:#12201C}
 header.top{isolation:isolate}
-/* round G (review 2 SC-14): the fade to paper is a fixed 60 px band ending at the menu row, at every header height (it was squeezed into about
-   5 px when the Today line fits one line) */
 header.top::before{content:"";position:absolute;left:-8px;right:-8px;top:-8px;bottom:0;z-index:-1;pointer-events:none;
   background:linear-gradient(180deg,var(--hdr-a) 0,var(--hdr-b) calc(100% - 152px),var(--paper) calc(100% - 92px))}
-/* round G (review 2 SC-15): the press tint on a tab has rounded corners like the pills beside it */
 .tabs a{border-radius:8px 8px 0 0}
 .tabs.tbon a{border-radius:8px}
-/* SC-6 / SC-7 / line 7: the fish picture sits on a plate in the painting's own cream (#FCF8EE, sampled from all 8 pictures), so the ragged paper
-   edge melts into it; no inset line and no dark well (one box less on the fish card). In dark mode the picture and its plate are dimmed together
-   by one filter, so the plate stays exactly the painting's cream, only darker. The caption stays on the card, outside the plate. */
 .mfpic{background:none;box-shadow:none;padding:0;border-radius:0}
 .mfpic img{box-sizing:border-box;background:var(--plate);padding:12px 10px;border-radius:var(--r-m,12px);filter:none;box-shadow:0 1px 2px rgba(60,50,30,.10),0 6px 16px -10px rgba(60,50,30,.30)}
-/* round G (review 2 SC-6, spec item 6 "fish pictures on a dark card"): in dark mode the plate is darker and warmer (one filter on the picture and
-   its plate), and its edges melt into the dark card (a soft mask, 3% at the sides, 8% top and bottom, clear of every fish), so no light slab
-   with hard edges is left. Light mode is unchanged. */
 .mfpic img{--mfm:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-sf-theme="light"]) .mfpic img{filter:brightness(.6) sepia(.22);box-shadow:none;-webkit-mask-image:var(--mfm);mask-image:var(--mfm);-webkit-mask-composite:source-in;mask-composite:intersect}}
 :root[data-theme="dark"]:not([data-sf-theme="light"]) .mfpic img,:root[data-sf-theme="dark"] .mfpic img{filter:brightness(.6) sepia(.22);box-shadow:none;-webkit-mask-image:var(--mfm);mask-image:var(--mfm);-webkit-mask-composite:source-in;mask-composite:intersect}
 .mfpic figcaption{margin-top:8px}
-/* T1: while Practice is being made after a tap, one still line shows under the Practice tiles and the old round is hidden (never shown stale). */
 .pwait{display:none;margin:18px 0 8px;min-height:60vh;color:var(--muted);font-weight:600}
 html.pw #modes:not([hidden])~.pwait{display:block}
 html.pw :is(#pdrill,#v-quiz,#v-match,#v-guests){display:none!important}
-/* D4 (calm): a right answer shows the tick and its ring only; v4.5.4's halo around the whole option no longer runs on top of them. */
 .opt.mo-ok::after{content:none}
-/* SC-3 / line 6, type: the title fits one line at 375 px (it wrapped to two below 390 px); the display face's wide gap after a capital W or V
-   is closed a little at headline sizes (v46-f.js wraps that one letter; the words are unchanged). */
 @media (max-width:384px){header.top .brand h1{font-size:1.36rem;letter-spacing:0}}
 .kw{letter-spacing:-.09em}
 .kv{letter-spacing:-.08em}
 .qctx :is(.kw,.kv){letter-spacing:inherit}
-/* one spacing scale (4 / 8 / 12 / 16 / 24 px) for headings and intro lines */
 h2{margin:24px 0 8px}
 h3{margin:24px 0 12px}
 .lede{margin:0 0 12px}
-/* line 3, sheets: the wine sheet's title row and the term pop-up open on the same faint celadon wash as the welcome card (a background only). */
 .ws:not(.fd) .wst{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;border-radius:16px 16px 0 0;background:linear-gradient(180deg,color-mix(in srgb,var(--green) 7%,var(--card)) 0%,var(--card) 100%)}
 .gsh{background-image:linear-gradient(180deg,color-mix(in srgb,var(--green) 7%,var(--card)) 0,var(--card) 96px);background-attachment:local}
 /* */
@@ -975,6 +940,23 @@ html.gr .mcells a:not([aria-current="page"]){background-image:var(--grain-k);bac
 /* v4.6 round H: film grain tiles (build/grain/make-grain.py, seed 46, 64 x 64 px, drawn at 32 px) */
 :root{--grain-w:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABAAQMAAACQp+OdAAAABlBMVEUAAAD///+l2Z/dAAAAAnRSTlMAmf9A5tgAAAJLSURBVHjaAUACv/0AlBaBgfXXSYMCxgNjuhkpyf0C16wsS8LrwewDPrR5dAfWXQsDDSVQHbSW1TYDjCxyQwvqDjEAVRXgoFwTmCsAEQGMTCF8BXoDZA69BD2b+SoD/TW+vCUlntQB4HQsuCNK/1wAzLk94QBoTzUAIBmALBgMINgBgQbOTuBICawEheK5JfUF5LMA2BHVEgoZE68AQPFZAGGB3hcAtQ7utc2YDbsD+s8TLvQW3OoAmqTgeIgFRQAAKNhJ0RBQi5wBPPxevN/PA44CNtLzwisggIYBBA3Ez8w2u/UD0g9/7B61gNgBDAjE4hEdTuQAlm0OMBCSC2AArmzNFwoHkAwDDE7HafNbDjAELJz/4btHxFEAnyXIBlTUhiIE478hbz2M0+oB+NAStp5aDFUAEg2cCWMASYQA5ScDwcGsDkoDD8Avo5EbRy0CIQuWKi8a6xcCO+RhGqUMJy0ASjkACO8k1IAB8wVMJAJyuAwAC30J2RDKCFgAMACpbgR8QMUC6JRZExVhFvQDdb9+O832GiQBlTv8TN5AZ9gATh0lkgHyWcMAIeGVCVu398YCctMbi8IKCzoD/gu72T8AujQEFJxlHlQ9CD0CB/X2dUrqop8DDU2xAaXakysCBAkHsf7k2B8ELDbZTen2+OgCA1ke5igjQLoDVteoINd6Xu8EEkUaJltYK2QA1BW7YAQqCRQAEUTosQAOT/8CsMaY8Eyv1QcCX574EHWnCZkAdYPDBwELe/EBYOwXKWNku9wExXsg1lWC/yuMneEohjbLUAAAAABJRU5ErkJggg==);--grain-k:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABAAQMAAACQp+OdAAAABlBMVEUAAAAAAAClZ7nPAAAAAnRSTlMAEoUqvHAAAAJLSURBVHjaAUACv/0DASdfE8sJGRgAciLMkwwOOvMEMjizglvnOQ8A+kDwFyn6BIED/SNo5DX8UmMAJxRjslYTVO4A4mKBUQm2Aw0DquYznnklA/EBNCzWcuv1oMgAGDCRIoEQgRAAI4UQuDTni2ED1NfU3Abo7bEC50ns28ZFEDMAMOAo3d1mDUsEQmL+JwIQs9EADpkF6GNgDScDvADw2GV9eMECSd1lqQCLNAgC9vZdJzYNzBQAcB0KFTEdCfwDEtdAAnTKg7YDByjAUSAh38sAikw7zB2HLtYAEAnADDIQApED2sjnqfdEbtUEwATAK6gB7W4AQAXCAwYCuAQDZi4gOs4B9FUD1UEEb0uZCSYDhBHhAGAAds0CmRjdgfHI8WcDgTfyCdp6eNIEhuvJ2tv2IJoELlEC/3jFQz4APlMBPQrRERMEB9VDXPnD8TsCK1m8BNb/BisAzBA+TgQbgh4CvJz71YGf2Y4E6wLUtNEy4GYECXopvc/VuQ4CDI69bv8pyXUBKL86Ze4LwrsE/Co32gSkyDwA5yVSIAEsIAgD7QxyFopDROcAEdhaLHlqFbABvPZnsvfVL+AC6uo5FjvSREMBh48EKDT5NbwDvmfR/DdF5z0BSO7KVv4Gy+ECOhY7rjGxQScC/rYGZRs/478ARjEwuzsh13EBAlNEqku3/E8EhrMUHBjdoicEatgBodwuBbMEESngFAY4Sy0AAjCwdggOjKAA6i8dwiylChoAQ6YFJbgEg3sDByPp1rCc7pcBQg8XyFHFxzywCuMmH26teQAAAABJRU5ErkJggg==);--grain-K:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABAAQMAAACQp+OdAAAABlBMVEUAAAAAAAClZ7nPAAAAAnRSTlMATAn5wIMAAAJLSURBVHjaAUACv/0DVum6DHOfCp8CsCruLVcu/hMCENzVFxpLQicCHbWxGAXVSCkDitcmERk055UEDhD9cN8Ta0gDOmvX6JkGuOwBjPj8oMAgJiYEJQiu8y3SxQAADcg4RcSnVggAYwpQes8oDioABrhgBzFCCmUEokijAL8DPjsBLoVxpPjxF+4CMnwcmQZg7uMApMsgoEAEI5MArxgaM7UKiDQBhBB5/Q5OvGgCccwvLX4j7hoBIA74eqovLy8AQQLYDHMF3QMCE6YsHx1Go9oBySji7nAD5CoCB0C80PIShQsE4jvFrHMxDBgBKTkeAa3CtvICLB6g/1YSfwkA8MwVwBA5r3MAVBDHISVbMwcAxMEw9Gn4OUIDR5T7GNHWKVcAKCMQoEYC5AIAEw0/HsAFsSgBACMAKOpTDQ4AF50MG9wGqHAAGxbpyg3KpUYAoDYGBEBSwNMAyBQRICvXR/gACJhRAIiKF8cAiUCj8Rm2/3EEYfLdtwgMqtEDDSwMY2jkwVgD6q8jDqsxGRYA4RQH/zYQFRgCz7EfKS4PazID/AWy9tHvUbIBzMA4EX3amf8EyATVbeTQhgIEHW7N2Fyi9SsADgE55eiMIV4ADMgCTQgwiCkCCOYADRJ+5voDDcNS59Qt7AUBmOwCtSvigjwDH1VtTc9QLhAAIgVECZp9wA4D/XQ0w9kTlfUDkc8qBlEvBvwAuAoFACCUQOAAcfMMAGMJLwAA3EOK4EMQotwDJrHyMAVlKEkACDjTmTqkElQDfweoQhumWeW4sNO5prfPbQAAAABJRU5ErkJggg==)}
 </style>
+<style>
+/* v4.7 club palette, light mode only: every rule here matches only a light page. Brand red (--sig) paints only the burgee rule. */
+:root[data-sf-theme="light"] .brand,:root:not([data-sf-theme="dark"])[data-theme="light"] .brand{background:linear-gradient(90deg,var(--sig) 0,var(--sig) 40px,transparent 40px) 0 100%/100% 2px no-repeat}
+@media not all and (prefers-color-scheme: dark){:root:not([data-sf-theme="dark"]):not([data-theme="dark"]) .brand{background:linear-gradient(90deg,var(--sig) 0,var(--sig) 40px,transparent 40px) 0 100%/100% 2px no-repeat}}
+:root[data-sf-theme="light"] .tag.raw,:root:not([data-sf-theme="dark"])[data-theme="light"] .tag.raw{color:var(--rawtag)}
+@media not all and (prefers-color-scheme: dark){:root:not([data-sf-theme="dark"]):not([data-theme="dark"]) .tag.raw{color:var(--rawtag)}}
+:root[data-sf-theme="light"] .alnote,:root[data-sf-theme="light"] .gsa,:root:not([data-sf-theme="dark"])[data-theme="light"] .alnote,:root:not([data-sf-theme="dark"])[data-theme="light"] .gsa{border-color:var(--brass)}
+@media not all and (prefers-color-scheme: dark){:root:not([data-sf-theme="dark"]):not([data-theme="dark"]) .alnote,:root:not([data-sf-theme="dark"]):not([data-theme="dark"]) .gsa{border-color:var(--brass)}}
+:root[data-sf-theme="light"] .menus button[aria-pressed="true"]:not(.today):focus-visible,:root[data-sf-theme="light"] .theme button[aria-pressed="true"]:focus-visible,:root[data-sf-theme="light"] .mcells a[aria-current="page"]:focus-visible,:root:not([data-sf-theme="dark"])[data-theme="light"] .menus button[aria-pressed="true"]:not(.today):focus-visible,:root:not([data-sf-theme="dark"])[data-theme="light"] .theme button[aria-pressed="true"]:focus-visible,:root:not([data-sf-theme="dark"])[data-theme="light"] .mcells a[aria-current="page"]:focus-visible{outline-color:var(--card)}
+@media not all and (prefers-color-scheme: dark){:root:not([data-sf-theme="dark"]):not([data-theme="dark"]) .menus button[aria-pressed="true"]:not(.today):focus-visible,:root:not([data-sf-theme="dark"]):not([data-theme="dark"]) .theme button[aria-pressed="true"]:focus-visible,:root:not([data-sf-theme="dark"]):not([data-theme="dark"]) .mcells a[aria-current="page"]:focus-visible{outline-color:var(--card)}}
+:root[data-sf-theme="light"] header.top,:root:not([data-sf-theme="dark"])[data-theme="light"] header.top{box-shadow:0 6px 14px -12px rgba(16,22,48,.35)}
+@media not all and (prefers-color-scheme: dark){:root:not([data-sf-theme="dark"]):not([data-theme="dark"]) header.top{box-shadow:0 6px 14px -12px rgba(16,22,48,.35)}}
+:root[data-sf-theme="light"].amb.mo-on .brand::before,:root:not([data-sf-theme="dark"])[data-theme="light"].amb.mo-on .brand::before{background:radial-gradient(38% 90% at 22% 50%,rgba(150,166,228,.45),transparent 70%),radial-gradient(30% 80% at 78% 30%,rgba(236,240,250,.7),transparent 70%)}
+@media not all and (prefers-color-scheme: dark){:root:not([data-sf-theme="dark"]):not([data-theme="dark"]).amb.mo-on .brand::before{background:radial-gradient(38% 90% at 22% 50%,rgba(150,166,228,.45),transparent 70%),radial-gradient(30% 80% at 78% 30%,rgba(236,240,250,.7),transparent 70%)}}
+:root[data-sf-theme="light"].amb.mo-on .brand::after,:root:not([data-sf-theme="dark"])[data-theme="light"].amb.mo-on .brand::after{background:radial-gradient(34% 90% at 55% 60%,rgba(150,166,228,.4),transparent 70%),radial-gradient(28% 70% at 10% 25%,rgba(236,240,250,.65),transparent 70%)}
+@media not all and (prefers-color-scheme: dark){:root:not([data-sf-theme="dark"]):not([data-theme="dark"]).amb.mo-on .brand::after{background:radial-gradient(34% 90% at 55% 60%,rgba(150,166,228,.4),transparent 70%),radial-gradient(28% 70% at 10% 25%,rgba(236,240,250,.65),transparent 70%)}}
+</style>
 <header class="top"><div class="topin">
   <div class="brand"><button type="button" class="lgo" id="lgo" aria-label="About the Sailfish Club" aria-haspopup="dialog" title="About the Sailfish Club"><svg class="bg" viewBox="0 0 120 84" width="40" height="28" aria-hidden="true" focusable="false"><defs><clipPath id="sfbg-f"><rect width="120" height="84" rx="3"/></clipPath><clipPath id="sfbg-s"><path d="M42.9 40V23.6Q52 20.5 62 18.6Q69 17.4 73 19Q78.5 24 80.5 32Q82 37 83.5 45Z"/></clipPath></defs><g clip-path="url(#sfbg-f)"><rect width="120" height="84" fill="#2d3a96"/><rect y="19" width="120" height="46" fill="#fff"/><path d="M0 21.2H120M0 62.8H120" stroke="#2d3a96" stroke-width="1"/><circle cx="61" cy="42" r="31" fill="#ec2139" stroke="#2d3a96" stroke-width=".8"/><g fill="#2d3a96" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" paint-order="stroke"><path d="M43.5 53.5Q45.5 61.5 53.3 66Q48.5 60 47 54ZM48.5 54.3Q50.5 59.8 57 62.3Q53 58.5 52 54.6Z"/><path d="M76 55Q80 58.8 84.5 60.2Q82.3 57 82 54.4ZM92.5 53.6L97.8 55.8L96 52.8ZM90.5 46Q95 44.2 97.5 46L96 48Z"/><path d="M42.9 40V23.6Q52 20.5 62 18.6Q69 17.4 73 19Q78.5 24 80.5 32Q82 37 83.5 45Z"/><g clip-path="url(#sfbg-s)" stroke-width="1.3" fill="none"><path d="M46.5 40L46.3 21M51 40L52 20M55.5 41L58.5 18M60 41.5L65.5 17M64.5 42L72 17M69 43L77.3 21M73.5 43.5L80.4 28M77.8 44L82.2 35"/></g><path d="M4.9 38.4Q20 40.2 32 40.6Q38 38.6 44 38.4Q64 39.5 83 43.6Q93 46.5 101 49.2Q107 44 112 37.7Q108.5 45 107.6 51.2Q108 57 110 62.4Q105 56.5 100.6 52.2Q90 54.5 78 55Q62 56.5 50 54.8Q41 53.5 33.5 48.3L25.4 47.3L33 45.6Q18 42.5 4.9 38.4Z"/><rect width="120" height="84" rx="3" fill="none" stroke="#2d3a96" stroke-width="1.6"/></g><circle cx="37.3" cy="43" r=".9" fill="#fff"/><path d="M43 41.5Q41 45 43.5 48.5M48.5 48.3Q52 46.6 57 48.6Q52 49.6 48.5 48.3Z" fill="none" stroke="#fff" stroke-width=".6" stroke-linecap="round"/><rect width="120" height="84" rx="3" fill="none" stroke="#2d3a96" stroke-width="1.6"/></g></svg></button><h1>Sailfish <i>menu trainer</i></h1><button type="button" class="hq" id="hq" aria-label="Quick tour of the trainer" aria-haspopup="dialog" title="Quick tour"><span aria-hidden="true">?</span></button></div>
   <div class="mrow"><p class="menusub" id="todayline" aria-live="polite"></p></div>
@@ -998,7 +980,7 @@ html.gr .mcells a:not([aria-current="page"]){background-image:var(--grain-k);bac
   <input type="search" id="find" hidden tabindex="-1" aria-hidden="true">
   <div id="list"></div>
   <div id="panels"></div>
-  <div class="foot"><p><b>Sailfish menu trainer, version 4.6</b></p>
+  <div class="foot"><p><b>Sailfish menu trainer, version 4.7</b></p>
   <p class="signoff" id="signoff">Menus as printed, Oct-Nov 2026.</p>
   <p><b>Sell it</b>, <b>Upsell</b> and pairing lines are suggestions. The Pork, Shellfish, Nuts and Raw tags come from the printed menu wording, and the Allergies tab from that wording plus the notes in this guide, so neither is a full allergen list: confirm allergens with the kitchen. <b>GF</b>, <b>Veg</b> and <b>Vegan</b> tags are the menu's own marks, so for a celiac, vegetarian or vegan guest, check with the kitchen too.</p>
   <p class="rep reps"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe1fqsH_-6KNDL8ttlgDIVf3EX0ugiykti9Qc0bIPUFU30Bsg/viewform?usp=pp_url&amp;entry.1071118255=Not%20sure%20%2F%20the%20whole%20trainer" target="_blank" rel="noopener">Report a mistake</a></p></div>
@@ -2388,7 +2370,7 @@ window.addEventListener("hashchange",route);
      already filled in; the server adds the photo and sends it. Nothing is sent by the page and nothing is stored.
    - With no mail app, the line under it opens the Report a mistake form with the menu, "The menu changed" and one sentence filled in. */
 const MLU={"1338":{p:"",f:0,how:"confirmed current",d:"Wed, Nov 25, 2026",s:"Nov 25"},"lunch":{p:"",f:0,how:"confirmed current",d:"Wed, Nov 25, 2026",s:"Nov 25"},"dinner":{p:"",f:0,how:"confirmed current",d:"Wed, Nov 25, 2026",s:"Nov 25"},"pasta":{p:"",f:0,how:"confirmed current",d:"Wed, Nov 25, 2026",s:"Nov 25"},"drinks":null,"bites":{p:"",f:1,how:"added to the trainer",d:"Wed, Nov 11, 2026",s:"Nov 11"},"desserts":{p:"",f:1,how:"added to the trainer",d:"Fri, Nov 20, 2026",s:"Nov 20"}};
-const MCTO="hythedriel+menus@gmail.com",MCV="4.6";
+const MCTO="hythedriel+menus@gmail.com",MCV="4.7";
 const mcE=id=>Object.prototype.hasOwnProperty.call(MLU,id)&&MLU[id]&&typeof MLU[id].d==="string"?MLU[id]:null;
 const mcCap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const mcPrinted=e=>e.p?e.p:e.f?"no revision date printed":"printed revision date not on file";
@@ -3095,18 +3077,12 @@ if(grid){var msg=D.createElement("p");msg.className="mmsg";msg.id="mmsg";msg.set
  var nb=I("mnew");if(nb)nb.addEventListener("click",clear)}
 }catch(e){}})();
 </script>
-<script>/* v4.6 water light (SPEC item 7, optional): a slow light on the masthead title row only (the burgee, the title and the ? button; no allergy text is
-   ever in that row). OFF by default; the reader turns it on in the page foot ("Water light"), saved on this phone. It runs only while the phone
-   allows motion, only while the page is on screen, and it is pure CSS (a transform on one layer). Defines no globals. */
+<script>/* v4.6.1 water light (v4.6 SPEC item 7): a slow light on the masthead title row only (the burgee, the title and the ? button; no allergy text is
+   ever in that row). Always on since v4.6.1: there is no switch and nothing is saved (an older saved setting is never read). It runs only while
+   the phone allows motion and only while the page is on screen, and it is pure CSS (opacity on two layers). Defines no globals. */
 (function(){try{
-var D=document,R=D.documentElement,K="sfAmb",on=false;try{on=localStorage.getItem(K)==="on"}catch(e){}
-var foot=D.getElementById("gfoot");if(!foot)return;
-var w=D.createElement("div");w.className="gth gamb";
-w.innerHTML='<span aria-hidden="true">Water light</span><div class="theme" role="group" aria-label="Water light on the title: Off or On"><button type="button" data-amb="off">Off</button><button type="button" data-amb="on">On</button></div>';
-foot.appendChild(w);
-function show(){var m=!!(window.motion&&motion.allowed());R.classList.toggle("amb",on&&m&&!D.hidden);
- w.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String((b.dataset.amb==="on")===on))})}
-w.addEventListener("click",function(e){var b=e.target.closest("button[data-amb]");if(!b)return;on=b.dataset.amb==="on";try{if(on)localStorage.setItem(K,"on");else localStorage.removeItem(K)}catch(x){}show()});
+var D=document,R=D.documentElement;
+function show(){R.classList.toggle("amb",!!(window.motion&&motion.allowed())&&!D.hidden)}
 D.addEventListener("visibilitychange",show);try{matchMedia("(prefers-reduced-motion: no-preference)").addEventListener("change",show)}catch(e){}
 show()}catch(e){}})();
 </script>
